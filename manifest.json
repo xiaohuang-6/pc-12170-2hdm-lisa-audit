@@ -3,7 +3,7 @@
   "hash": "sha256",
   "files": {
     "LICENSE": "f380248702133017aed6321bd974781fa2ddd860111419e69b3627fd441914c4",
-    "README.md": "5499170e68c678fd7f3f3f4ec561ae3191661c19a33988c6727ca988a245787a",
+    "README.md": "80de444d3a90d9bb3cb0736035f440cdb569d7ea68a838bad9e6924f3201df0d",
     "archive/original_README.md": "b469d4e5d0deec00f709b031289721ac080e826a1505c2b1ac05e1e5f671e735",
     "archive/problem.json": "31ad157b9fd00c33c6c683de35c0645cd2907ad6a14508688fef765c39f380dd",
     "archive/results_0.json.gz": "0345a2e751ce051d4efcd853828815391514ddbcc922cb24fe6fd8d3fe49afc0",
@@ -13,11 +13,11 @@
     "archive/solve.cpp": "c928fb48911013d2b77abb2be6453e8c6dfa79fa6cee5ecfd1bf654b760b782e",
     "data/fixed_results.json": "55d05bf4ec6a542ae1d9db36b28bf6ea52ead49aa7a31e54a69355ad6ff829f6",
     "data/orig_parity_check.json": "247723ee766172f37de8008a4385cf56972bf10e0981244f28a830bb3a84f538",
-    "log.md": "efeef53a007f9bcc7431523e939b715c93829d8cad6e1cc57fee6443b38c0947",
-    "proof.md": "5b4a00e1eb7c780a7fb5cd6fe72138a2b1a0ab0788e182dd8aa03fe8d18eff4d",
+    "log.md": "4b7ec0a2092571f56dba9c0e510b19022ad1dbd676dc8104b7dff44759b081c7",
+    "proof.md": "b3fc0908e0b5d6fc210b2dbcb51108d95d07dc54121e76f9a805cc61f85f0dde",
     "solve_fixed.cpp.gz": "3d435a5b0cad75a86ebf991f54cba30ab9e58f5d9b4945c9f2384bb9bb880ea0",
     "summary.json": "af8506419dc8622e86873af077c802b10a998e6ae173e37b5d4e158db0f5c514",
-    "verify.py": "5bdbe8421def4fde746bf1e50501c5021649b53d56b7cbb6ef3d37b1d3dcbcf4",
+    "verify.py": "213532f48e2a194641fbe24490d30e7ed60f6623fb1582dde1de8f36e68818df",
     "verify.sh": "0544e658627c0f0bff3b50e87f7913d27056a1a421419188522393dc9ebae0a5"
   }
 }

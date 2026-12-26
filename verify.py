@@ -9,8 +9,9 @@ Verifies:
   3. Independent pure-stdlib reproduction of bundled archive/solve.cpp across all
      8 cases at rep in {0, 1000, 4095} (scalars + 50-point vectors).
   4. Full 32,768-record parity report (data/orig_parity_check.json).
-  5. Theorem 1: exact valley tension, exact K(B) 1/c corner-cutting asymptotics,
-     universal lower bound sigma_2D >= sqrt(2B)/6, and B_tie discrete switching counts.
+  5. Theorem 1: exact valley tension, universal lower bound sigma_2D >= sqrt(2B)/6,
+     rigorous K(B)/c corner-cutting upper bound (equality numerically supported),
+     and B_tie discrete switching counts.
   6. Theorem 2: exact beta/H & Langer shift, exact closed-form Riemann bias laws
      (rJ = xi/(1-e^-xi) and rM3 = xi^4 e^-xi (1+4e^-xi+e^-2xi)/(6(1-e^-xi)^4) = 1+xi^4/720+...),
      kmax=512000 ladder convergence to exact adaptive solution, and Tp - T30 shift.
@@ -19,8 +20,8 @@ Verifies:
      Derrick virial identity across the full 1D curve, and conditional (p_3(h)-dependent)
      coupled 2D O(3) bounce virial & PDE residuals.
   8. Theorem 4: exact alpha_L / alpha_bag / alpha_th_lin conventions, Caprini et al.
-     (2020) sound-wave GW formulas (Eqs. 29 & 32), shock-suppression fractions,
-     and Kainulainen et al. (2019) BM1/BM2 lattice benchmark comparisons.
+     (2020) sound-wave GW template estimates without turbulence (Eqs. 29 & 32),
+     shock-suppression fractions, and Kainulainen et al. (2019) BM1/BM2 benchmarks.
   9. 12 isolated tamper tests verifying failure detection on corrupted inputs.
  10. Privacy and hygiene scan across all repository files (plain text and inside .gz).
 """
@@ -400,8 +401,8 @@ def check_theorems(fx, arch_stats, all_rows):
         Tn_m = cs_row["Tn_fix"]["mean"]
         assert abs(abag - 0.25 * aL) / aL < 1e-10, "alpha_bag != alpha_L/4"
         assert abs(alin - 0.25 * (4.0 - 3.0 * Tn_m) * aL) / aL < 2e-3, "alpha_th_lin mismatch"
-        assert cs_row["Om_sh_bag_2d"]["max"] < 1e-19, "GW bound violated"
-        assert cs_row["Om_un_L_2d"]["max"] < 1e-17, "inflated GW bound violated"
+        assert cs_row["Om_sh_bag_2d"]["max"] < 1e-19, "sound-wave template estimate out of range"
+        assert cs_row["Om_un_L_2d"]["max"] < 1e-17, "un-suppressed alpha_L template estimate out of range"
     # Check BM1 & BM2 literature benchmarks
     p5 = fx["part5_literature_benchmarks"]
     bm_map = {r["name"]: r for r in p5}

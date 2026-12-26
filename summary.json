@@ -169,6 +169,15 @@
     ]
   },
   "theorem3_o3_bounce": {
+    "prior_reference": "F. C. Adams, Phys. Rev. D 48, 2800 (1993) [arXiv:hep-ph/9302321]; Phi(u) = ((3-u)^5 / (27*(3+u)^2)) * R_3(18*(1-u)/(3-u)^2)",
+    "adams_1993_eq318_max_abs_diff": 0.031486,
+    "conditional_note": "All 1D/2D O(3) bounce numbers below are conditional on the added pressure term -dp * p(h) with p_3(h) = h^2*(3 - 2*h), which archive/solve.cpp does not define.",
+    "interpolant_sensitivity_B008_L018_T0p951364": {
+      "3h2-2h3": {"S3_2d": 100.77540316, "S3_2d_over_S3_tw": 0.76218664743},
+      "6h5-15h4+10h3": {"S3_2d": 107.003229304, "S3_2d_over_S3_tw": 0.809289073027},
+      "2h2-h4": {"S3_2d": 120.09879534, "S3_2d_over_S3_tw": 0.908333733333},
+      "4h3-3h4": {"S3_2d": 160.915206786, "S3_2d_over_S3_tw": 1.21703727432}
+    },
     "cubic_I3_exact": 43.6602367137,
     "cubic_I3_half_norm": 19.404549650533333,
     "u0p3375_entry": {

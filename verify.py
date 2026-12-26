@@ -14,9 +14,10 @@ Verifies:
   6. Theorem 2: exact beta/H & Langer shift, exact closed-form Riemann bias laws
      (rJ = xi/(1-e^-xi) and rM3 = xi^4 e^-xi (1+4e^-xi+e^-2xi)/(6(1-e^-xi)^4) = 1+xi^4/720+...),
      kmax=512000 ladder convergence to exact adaptive solution, and Tp - T30 shift.
-  7. Theorem 3: pure-stdlib RK4 shooting of the universal 1D O(3) bounce at
-     u in {0.25, 0.3375}, Derrick virial identity across the full 1D curve,
-     and coupled 2D O(3) bounce virial & PDE residuals.
+  7. Theorem 3: pure-stdlib RK4 shooting of the 1D O(3) bounce at u in {0.25, 0.3375},
+     exact mapping to Adams (1993, hep-ph/9302321) Eq. (3.18) fit (max |diff| < 0.033),
+     Derrick virial identity across the full 1D curve, and conditional (p_3(h)-dependent)
+     coupled 2D O(3) bounce virial & PDE residuals.
   8. Theorem 4: exact alpha_L / alpha_bag / alpha_th_lin conventions, Caprini et al.
      (2020) sound-wave GW formulas (Eqs. 29 & 32), shock-suppression fractions,
      and Kainulainen et al. (2019) BM1/BM2 lattice benchmark comparisons.
@@ -362,14 +363,23 @@ def check_theorems(fx, arch_stats, all_rows):
     dTp_pred = shift_factor * ex00["T30"] / k_eff
     assert abs((ex00["Tp"] - ex00["T30"]) - dTp_pred) / dTp_pred < 0.01, f"dTp mismatch: {ex00['Tp']-ex00['T30']} vs {dTp_pred}"
 
-    # Theorem 3
+    # Theorem 3 (special case of Adams 1993, hep-ph/9302321, PRD 48, 2800; 2D numbers conditional on p_3(h)=h^2(3-2h))
     p4 = fx["part4_o3_bounce"]
     assert 40.0 < p4["cubic_I3_exact"] < 44.0
+    max_adams_diff = 0.0
     for row in p4["universal_1d_curve"]:
-        stw = 8.0 * PI / (9.0 * row["u"] ** 2)
+        u = row["u"]
+        stw = 8.0 * PI / (9.0 * u ** 2)
         assert abs(row["S3_TW"] - stw) / stw < 1e-9, "S3_TW mismatch"
-        assert row["virial_err"] < 1e-3, f"virial err too large at u={row['u']}: {row['virial_err']}"
+        assert row["virial_err"] < 1e-3, f"virial err too large at u={u}: {row['virial_err']}"
         assert abs(row["S3_vir"] / row["S3_TW"] - row["ratio"]) < 1e-8
+        # Exact map to Adams (1993) Eq. (3.5), (3.16)-(3.18)
+        delta = 18.0 * (1.0 - u) / ((3.0 - u) ** 2)
+        stw_ad_over_our = ((3.0 - u) ** 5) / (27.0 * ((3.0 + u) ** 2))
+        r3_ex = row["ratio"] / stw_ad_over_our
+        r3_fit = math.sqrt(delta / 2.0) * (8.2938 * delta - 5.5330 * delta ** 2 + 0.8180 * delta ** 3)
+        max_adams_diff = max(max_adams_diff, abs(r3_ex - r3_fit))
+    assert max_adams_diff < 0.033, f"Adams (1993) Eq. (3.18) fit mismatch: {max_adams_diff}"
     # Independent pure-stdlib RK4 shooting at u=0.25 and u=0.3375
     by_u = {round(r["u"], 4): r for r in p4["universal_1d_curve"]}
     for u_chk in (0.25, 0.3375):
@@ -592,7 +602,7 @@ def main():
     print(f"resolution: zero_mid_converted={arch_stats['zero_mid']}/32768 ({100.0*arch_stats['zero_mid']/32768:.2f}%), one_mid={arch_stats['one_mid']}/32768, path_m055_c0={c0['path_m055']}/4096, path_m055_c4={p3[4]['path_m055']}/4096")
     print(f"theorem1: sigma_valley={sv_py:.10f}, K_B008={K_py:.10e}, c1000_K={p1['c_sweep_eta0'][-1]['c_times_diff']:.10e}, ctrl1d_err={p1['control_1d']['abs_err']:.3e}")
     print(f"theorem2: Tn_exact={p2['case0_rep0_exact']['Tn']:.10f}, Tn_512k={p2['ladder_case0_rep0'][-1]['Tn']:.10f}, T30_exact={p2['case0_rep0_exact']['T30']:.10f}, T30_512k={p2['ladder_case0_rep0'][-1]['T30']:.10f}, rM3_taylor_coeff=1/720")
-    print(f"theorem3: cubic_I3={p4['cubic_I3_exact']:.6f}, ratio_u0p25={by_u[0.25]['ratio']:.6f}, ratio_u0p3375={by_u[0.3375]['ratio']:.6f}, c0_2d_ratio={p4['nominal_comparison'][0]['S3_2d_ratio']:.6f}, c0_2d_virial={p4['nominal_comparison'][0]['virial_err_2d']:.3e}")
+    print(f"theorem3: cubic_I3={p4['cubic_I3_exact']:.6f}, ratio_u0p25={by_u[0.25]['ratio']:.6f}, ratio_u0p3375={by_u[0.3375]['ratio']:.6f}, c0_2d_ratio_p3={p4['nominal_comparison'][0]['S3_2d_ratio']:.6f}, c0_2d_virial={p4['nominal_comparison'][0]['virial_err_2d']:.3e}, adams_fit_max_err<0.033")
     print(f"theorem4: c0_aL={c0['alpha_L_fix']['mean']:.6f}, c0_abag={c0['alpha_bag_fix']['mean']:.6f}, c0_Om_sh_bag={c0['Om_sh_bag_2d']['mean']:.3e}, c7_Om_sh_bag={c7['Om_sh_bag_2d']['mean']:.3e}, c7_shock_sup={c7['shock_suppressed_cnt']}/4096, BM1_bH={p5['BM1_g10675']['betaH_Tp_langer']:.0f}, BM2_bH={p5['BM2_g10675']['betaH_Tp_langer']:.0f}")
     print(f"tamper_tests: {len(tamper)}/12 PASSED")
     print(f"privacy_and_hygiene: PASS (files_scanned={scanned}, leak_hits={leaks}, crlf={crlf})")

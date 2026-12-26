@@ -1,0 +1,13 @@
+{
+  "records_checked": 32768,
+  "max_abs_diff": {
+    "coupling": 0.0,
+    "path": 0.0,
+    "sigma": 0.0,
+    "Tn": 0.0,
+    "alpha": 0.0,
+    "betaOverH": 0.0,
+    "terminalProxy": 0.0,
+    "T30": 0.0
+  }
+}

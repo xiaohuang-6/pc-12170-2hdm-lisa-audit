@@ -1,0 +1,10 @@
+PC-12170 VERIFICATION: PASS
+archive: shards=4, records=32768, failed=0, files_hashed=17, py_repro_max_diff=4.572e-06, cpp_parity_max_sigma=0.000e+00
+degeneracy: max_case1_vs_2=0.0e+00, max_case1_vs_3=0.0e+00, crn_max_L_spread=8.768e-09, beta_res=1.843e-08
+resolution: zero_mid_converted=28592/32768 (87.26%), one_mid=4176/32768, path_m055_c0=531/4096, path_m055_c4=2690/4096
+theorem1: sigma_valley=0.0849085257, K_B008=8.7433830595e-05, c1000_K=8.7428215237e-05, ctrl1d_err=1.034e-12
+theorem2: Tn_exact=0.9376325908, Tn_512k=0.9376328125, T30_exact=0.9304867458, T30_512k=0.9304867187, rM3_taylor_coeff=1/720
+theorem3: cubic_I3=43.660237, ratio_u0p25=0.938196, ratio_u0p3375=0.885111, c0_2d_ratio=0.762187, c0_2d_virial=1.081e-05
+theorem4: c0_aL=0.006749, c0_abag=0.001687, c0_Om_sh_bag=7.836e-23, c7_Om_sh_bag=1.532e-22, c7_shock_sup=4037/4096, BM1_bH=67373, BM2_bH=132418
+tamper_tests: 12/12 PASSED
+privacy_and_hygiene: PASS (files_scanned=19, leak_hits=0, crlf=0)

@@ -1,0 +1,60 @@
+{
+  "id": "PC-012170",
+  "no": 12170,
+  "title": "Nonperturbative LISA forecasts for the two-Higgs-doublet transition",
+  "summary": "Do calculations beyond perturbation theory confirm a second Higgs doublet gives an electroweak transition strong enough for gravitational waves LISA could detect?",
+  "statement": "Consider the Standard Model extended by a second electroweak Higgs doublet. Focus on the large scalar-coupling region where perturbative studies forecast gravitational waves from a strong first-order electroweak transition in the band of the Laser Interferometer Space Antenna (LISA). Determine the transition strength and the rate at which critical bubbles form as the plasma cools. Test whether the predicted nucleation and duration, and hence the forecast reach, survive the use of nonperturbative thermodynamics and nucleation. A dimensionally reduced calculation needs controlled matching to the four-dimensional theory and needs to retain the second doublet where it participates in the transition.",
+  "field": "cosmology",
+  "sub": "inflation-and-the-early-universe",
+  "also": [
+    "high_energy",
+    "statistical",
+    "gravitation"
+  ],
+  "tags": [
+    "two-Higgs-doublet model",
+    "lattice simulations",
+    "dimensional reduction",
+    "bubble nucleation"
+  ],
+  "type": "computational_prediction",
+  "status": "open",
+  "recently_solved": false,
+  "year": 2020,
+  "evidence": "E3",
+  "tier": "research_frontier",
+  "checked": "2026-12-05",
+  "sources": [
+    {
+      "venue": "JCAP 03 (2020) 024",
+      "year": 2020,
+      "url": "https://arxiv.org/abs/1910.13125",
+      "role": "posed"
+    },
+    {
+      "title": "Lattice investigation of custodial two-Higgs-doublet model at weak quartic couplings",
+      "venue": "J. High Energ. Phys. 2025, 214 (2025)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2507.07759",
+      "role": "restated as open"
+    }
+  ],
+  "verification": "expert",
+  "settled": [
+    {
+      "text": "Compares three thermal resummation prescriptions in 2HDM and tests their perturbative transition predictions. The trusted fetch returned HTTP 503, so this work was assessed using its public copy.",
+      "url": "https://arxiv.org/abs/2504.02024",
+      "locator": ""
+    },
+    {
+      "text": "Scans LISA and collider reach for a CP-conserving type-I 2HDM with perturbative tools. Sec. 4.6 identifies the need for checks at strong couplings. The trusted fetch returned HTTP 503, so this work was assessed using its public copy.",
+      "url": "https://arxiv.org/abs/2608.23679",
+      "locator": ""
+    },
+    {
+      "text": "Shows large changes in gravitational-wave forecasts between thermal resummations in conformal and nonconformal parameter scans. The trusted fetch returned HTTP 503, so this work was assessed using its public copy.",
+      "url": "https://arxiv.org/abs/2611.26417",
+      "locator": ""
+    }
+  ]
+}

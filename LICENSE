@@ -1,0 +1,13 @@
+Licensing for PC-12170 submission repository
+==============================================
+
+- Source code (`verify.py`, `verify.sh`, `archive/solve.cpp`, `solve_fixed.cpp.gz`):
+  Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+- Text, proofs, logs, tables, and data (`README.md`, `proof.md`, `log.md`,
+  `summary.json`, `check_output.txt`, `manifest.json`, `archive/*.gz`,
+  `data/*.json`):
+  Creative Commons Attribution 4.0 International (CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/).
+
+Original catalog metadata (`archive/problem.json` and `archive/original_README.md`)
+are included solely for provenance and reproducibility.
